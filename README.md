@@ -5,6 +5,14 @@ PAC and UAA — men's and women's: live scores and goal alerts, results, fixture
 brackets, rosters, player and team stats, Team of the Week, award races, records, Pick'em, and side-by-side
 comparisons across every season since 2020.
 
+| Matches | Standings |
+| --- | --- |
+| ![Match list](docs/matches.jpg) | ![Conference standings](docs/standings.jpg) |
+
+| Match summary | Team page |
+| --- | --- |
+| ![Match summary](docs/match.jpg) | ![Team page](docs/team.jpg) |
+
 ```
 backend/    Python: scrapers + FastAPI + background refresher (SQLite)
 frontend/   Expo / React Native app (iOS, Android, web)
