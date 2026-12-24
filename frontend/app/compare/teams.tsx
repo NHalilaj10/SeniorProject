@@ -1,213 +1,135 @@
-import { useEffect, useState } from 'react';
-import {
-  View, Text, StyleSheet, TouchableOpacity, FlatList,
-  Modal, ActivityIndicator, ScrollView,
-} from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { getTeams, getTeamStats } from '@/services/api';
+import { useQuery } from '@tanstack/react-query';
+import { useLocalSearchParams } from 'expo-router';
+import { useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
-type Team = { team_name: string };
-type Stats = Record<string, any>;
+import { TeamPicker } from '@/components/pickers';
+import { Card, Chip, ChipRow, CompareBar, EmptyState, Loading, Row, TeamLogo, Txt } from '@/components/ui';
+import { radius, spacing, useTheme } from '@/constants/theme';
+import { api, TeamOverview } from '@/lib/api';
+import { useAppState } from '@/lib/app-state';
+import { pct, seasonLabel } from '@/lib/format';
 
-const STAT_ROWS = [
-  { key: 'goals',          label: 'Goals' },
-  { key: 'assists',        label: 'Assists' },
-  { key: 'shots',          label: 'Shots' },
-  { key: 'shots_per_game', label: 'Shots / Game' },
-  { key: 'shots_percentage', label: 'Shot %', pct: true },
-  { key: 'saves',          label: 'Saves' },
-  { key: 'corner_kicks',   label: 'Corner Kicks' },
-  { key: 'yellow_cards',   label: 'Yellow Cards' },
-  { key: 'red_cards',      label: 'Red Cards' },
+type Slot = { id: string; season: number } | null;
+
+type Metric = { label: string; get: (t: TeamOverview) => number | null; fmt?: (v: number) => string; lower?: boolean };
+
+const perGame = (v: number, played: number) => (played ? v / played : null);
+
+const METRICS: Metric[] = [
+  { label: 'Conference position', get: (t) => t.standing?.rank ?? null, lower: true },
+  { label: 'Conference points', get: (t) => t.standing?.points ?? null },
+  { label: 'Wins', get: (t) => t.record.overall.wins },
+  { label: 'Losses', get: (t) => t.record.overall.losses, lower: true },
+  { label: 'Ties', get: (t) => t.record.overall.ties },
+  {
+    label: 'Win %',
+    get: (t) => (t.record.overall.played ? (t.record.overall.wins + t.record.overall.ties / 2) / t.record.overall.played : null),
+    fmt: (v) => pct(v, 0),
+  },
+  { label: 'Goals scored', get: (t) => t.record.overall.goals_for },
+  { label: 'Goals conceded', get: (t) => t.record.overall.goals_against, lower: true },
+  { label: 'Goals per game', get: (t) => perGame(t.record.overall.goals_for, t.record.overall.played), fmt: (v) => v.toFixed(2) },
+  { label: 'Conceded per game', get: (t) => perGame(t.record.overall.goals_against, t.record.overall.played), fmt: (v) => v.toFixed(2), lower: true },
+  { label: 'Clean sheets', get: (t) => t.record.overall.clean_sheets },
+  { label: 'Shots', get: (t) => t.stats?.shots ?? null },
+  { label: 'Shots on goal', get: (t) => t.stats?.shots_on_goal ?? null },
+  { label: 'Corners', get: (t) => t.stats?.corners ?? null },
+  { label: 'Yellow cards', get: (t) => t.stats?.yellow_cards ?? null, lower: true },
 ];
 
 export default function CompareTeamsScreen() {
-  const [teams, setTeams] = useState<Team[]>([]);
-  const [teamA, setTeamA] = useState<string | null>(null);
-  const [teamB, setTeamB] = useState<string | null>(null);
-  const [statsA, setStatsA] = useState<Stats | null>(null);
-  const [statsB, setStatsB] = useState<Stats | null>(null);
-  const [picking, setPicking] = useState<'A' | 'B' | null>(null);
-  const [loading, setLoading] = useState(false);
+  const params = useLocalSearchParams<{ a?: string; b?: string }>();
+  const { season, sport } = useAppState();
+  const [slots, setSlots] = useState<[Slot, Slot]>([
+    params.a ? { id: params.a, season } : null,
+    params.b ? { id: params.b, season } : null,
+  ]);
+  const [picking, setPicking] = useState<0 | 1 | null>(null);
 
-  useEffect(() => {
-    getTeams().then(setTeams);
-  }, []);
+  const qa = useQuery({ queryKey: ['team', slots[0]?.id, sport, slots[0]?.season], queryFn: () => api.team(slots[0]!.id, sport, slots[0]!.season), enabled: !!slots[0] });
+  const qb = useQuery({ queryKey: ['team', slots[1]?.id, sport, slots[1]?.season], queryFn: () => api.team(slots[1]!.id, sport, slots[1]!.season), enabled: !!slots[1] });
+  const teams = [qa.data, qb.data] as const;
 
-  const selectTeam = (team_name: string) => {
-    if (picking === 'A') setTeamA(team_name);
-    else setTeamB(team_name);
-    setPicking(null);
-  };
-
-  const compare = async () => {
-    if (!teamA || !teamB) return;
-    setLoading(true);
-    try {
-      const [a, b] = await Promise.all([
-        getTeamStats(teamA, '2024-25'),
-        getTeamStats(teamB, '2024-25'),
-      ]);
-      setStatsA(a);
-      setStatsB(b);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const winner = (key: string) => {
-    if (!statsA || !statsB) return null;
-    const a = parseFloat(statsA[key]);
-    const b = parseFloat(statsB[key]);
-    if (isNaN(a) || isNaN(b)) return null;
-    // Lower is better for cards
-    if (key.includes('cards')) return a < b ? 'A' : b < a ? 'B' : null;
-    return a > b ? 'A' : b > a ? 'B' : null;
-  };
-
-  const fmt = (val: any, pct = false) => {
-    if (val == null) return '—';
-    if (pct) return `${(parseFloat(val) * 100).toFixed(1)}%`;
-    return String(val);
-  };
+  const setSeason = (i: 0 | 1, s: number) =>
+    setSlots((prev) => prev.map((x, j) => (j === i && x ? { ...x, season: s } : x)) as [Slot, Slot]);
 
   return (
-    <SafeAreaView style={styles.container} edges={['bottom']}>
-      {/* Team pickers */}
-      <View style={styles.pickerRow}>
-        <TouchableOpacity style={styles.pickerBtn} onPress={() => setPicking('A')}>
-          <Text style={styles.pickerLabel}>Team A</Text>
-          <Text style={styles.pickerTeam} numberOfLines={1}>
-            {teamA ?? 'Select…'}
-          </Text>
-        </TouchableOpacity>
+    <ScrollView contentContainerStyle={{ paddingBottom: spacing.xl }}>
+      <Row style={{ padding: spacing.lg, gap: spacing.md, alignItems: 'stretch' }}>
+        {[0, 1].map((i) => (
+          <SlotCard key={i} data={teams[i as 0 | 1]} loading={(i === 0 ? qa : qb).isLoading && !!slots[i]}
+            onPress={() => setPicking(i as 0 | 1)} />
+        ))}
+      </Row>
 
-        <Text style={styles.vs}>VS</Text>
-
-        <TouchableOpacity style={styles.pickerBtn} onPress={() => setPicking('B')}>
-          <Text style={styles.pickerLabel}>Team B</Text>
-          <Text style={styles.pickerTeam} numberOfLines={1}>
-            {teamB ?? 'Select…'}
-          </Text>
-        </TouchableOpacity>
-      </View>
-
-      <TouchableOpacity
-        style={[styles.compareBtn, (!teamA || !teamB) && styles.compareBtnDisabled]}
-        onPress={compare}
-        disabled={!teamA || !teamB}
-      >
-        <Text style={styles.compareBtnText}>Compare</Text>
-      </TouchableOpacity>
-
-      {/* Results */}
-      {loading && <ActivityIndicator style={{ marginTop: 40 }} size="large" color="#1a6b3c" />}
-
-      {statsA && statsB && !loading && (
-        <ScrollView>
-          {/* Header */}
-          <View style={styles.tableHeader}>
-            <Text style={[styles.teamCol, { textAlign: 'left' }]} numberOfLines={2}>{teamA}</Text>
-            <Text style={styles.statCol}>Stat</Text>
-            <Text style={[styles.teamCol, { textAlign: 'right' }]} numberOfLines={2}>{teamB}</Text>
+      {[0, 1].map((i) => {
+        const t = teams[i as 0 | 1];
+        const slot = slots[i];
+        if (!t || !slot) return null;
+        return (
+          <View key={i}>
+            <Txt variant="caption" tone="muted" style={{ paddingHorizontal: spacing.lg }}>{t.team.name} season</Txt>
+            <ChipRow>
+              {t.seasons.map((s) => (
+                <Chip key={s} label={seasonLabel(s)} active={slot.season === s} onPress={() => setSeason(i as 0 | 1, s)} />
+              ))}
+            </ChipRow>
           </View>
+        );
+      })}
 
-          {STAT_ROWS.map(({ key, label, pct }) => {
-            const w = winner(key);
-            return (
-              <View key={key} style={styles.statRow}>
-                <Text style={[styles.teamCol, styles.statValue, w === 'A' && styles.winner, { textAlign: 'left' }]}>
-                  {fmt(statsA[key], pct)}
-                </Text>
-                <Text style={styles.statLabel}>{label}</Text>
-                <Text style={[styles.teamCol, styles.statValue, w === 'B' && styles.winner, { textAlign: 'right' }]}>
-                  {fmt(statsB[key], pct)}
-                </Text>
-              </View>
-            );
+      {!slots[0] || !slots[1] ? (
+        <EmptyState icon="shield-outline" title="Pick two teams"
+          message="Compare two teams in the same season, or one program across different seasons." />
+      ) : !teams[0] || !teams[1] ? <Loading /> : (
+        <Card style={{ marginHorizontal: spacing.lg }}>
+          {METRICS.map((m) => {
+            const va = m.get(teams[0]!);
+            const vb = m.get(teams[1]!);
+            const f = (v: number | null) => (v == null ? '–' : m.fmt ? m.fmt(v) : String(v));
+            return <CompareBar key={m.label} label={m.label} left={va} right={vb} leftLabel={f(va)} rightLabel={f(vb)}
+              lowerIsBetter={m.lower} />;
           })}
-        </ScrollView>
+        </Card>
       )}
 
-      {/* Team picker modal */}
-      <Modal visible={picking !== null} animationType="slide" transparent>
-        <View style={styles.modalOverlay}>
-          <View style={styles.modalBox}>
-            <Text style={styles.modalTitle}>Select Team {picking}</Text>
-            <FlatList
-              data={teams}
-              keyExtractor={t => t.team_name}
-              renderItem={({ item }) => (
-                <TouchableOpacity
-                  style={styles.modalRow}
-                  onPress={() => selectTeam(item.team_name)}
-                >
-                  <Text style={styles.modalTeamName}>{item.team_name}</Text>
-                </TouchableOpacity>
-              )}
-              ItemSeparatorComponent={() => <View style={{ height: 1, backgroundColor: '#f0f0f0' }} />}
-            />
-            <TouchableOpacity style={styles.modalCancel} onPress={() => setPicking(null)}>
-              <Text style={styles.modalCancelText}>Cancel</Text>
-            </TouchableOpacity>
-          </View>
-        </View>
-      </Modal>
-    </SafeAreaView>
+      <TeamPicker
+        visible={picking !== null}
+        onClose={() => setPicking(null)}
+        onPick={(t) => {
+          setSlots((prev) => prev.map((s, j) => (j === picking ? { id: t.id!, season: s?.season ?? season } : s)) as [Slot, Slot]);
+          setPicking(null);
+        }}
+      />
+    </ScrollView>
+  );
+}
+
+function SlotCard({ data, loading, onPress }: { data: TeamOverview | undefined; loading: boolean; onPress: () => void }) {
+  const { colors } = useTheme();
+  return (
+    <Pressable onPress={onPress} accessibilityRole="button"
+      style={({ pressed }) => [styles.slot, { borderColor: data?.team.color ?? colors.border, backgroundColor: colors.surface },
+        pressed && { opacity: 0.85 }]}>
+      {loading ? <Loading /> : data ? (
+        <>
+          <TeamLogo team={data.team} size={56} />
+          <Txt variant="heading" numberOfLines={1} style={{ marginTop: spacing.sm }}>{data.team.name}</Txt>
+          <Txt variant="caption" tone="muted">{seasonLabel(data.season)}</Txt>
+          <Txt variant="caption" tone="accent" style={{ marginTop: 4 }}>Change</Txt>
+        </>
+      ) : (
+        <>
+          <View style={[styles.plus, { borderColor: colors.border }]}><Txt variant="title" tone="faint">+</Txt></View>
+          <Txt variant="label" tone="muted" style={{ marginTop: spacing.sm }}>Choose team</Txt>
+        </>
+      )}
+    </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#fff' },
-  pickerRow: {
-    flexDirection: 'row', alignItems: 'center',
-    padding: 16, gap: 10,
-  },
-  pickerBtn: {
-    flex: 1, borderWidth: 2, borderColor: '#1a6b3c',
-    borderRadius: 10, padding: 12, alignItems: 'center',
-  },
-  pickerLabel: { fontSize: 11, color: '#999', marginBottom: 4 },
-  pickerTeam: { fontSize: 14, fontWeight: '700', color: '#1a6b3c', textAlign: 'center' },
-  vs: { fontSize: 16, fontWeight: 'bold', color: '#999' },
-  compareBtn: {
-    marginHorizontal: 16, backgroundColor: '#1a6b3c',
-    borderRadius: 10, paddingVertical: 13, alignItems: 'center',
-  },
-  compareBtnDisabled: { backgroundColor: '#aaa' },
-  compareBtnText: { color: '#fff', fontWeight: 'bold', fontSize: 15 },
-
-  tableHeader: {
-    flexDirection: 'row', backgroundColor: '#1a6b3c',
-    paddingVertical: 10, paddingHorizontal: 16, marginTop: 16,
-    alignItems: 'center',
-  },
-  teamCol: { flex: 2, color: '#fff', fontWeight: 'bold', fontSize: 13 },
-  statCol: { flex: 2, color: '#fff', fontWeight: 'bold', fontSize: 13, textAlign: 'center' },
-  statRow: {
-    flexDirection: 'row', paddingVertical: 12, paddingHorizontal: 16,
-    borderBottomWidth: 1, borderBottomColor: '#f0f0f0', alignItems: 'center',
-  },
-  statLabel: { flex: 2, fontSize: 13, color: '#666', textAlign: 'center' },
-  statValue: { flex: 2, fontSize: 15, fontWeight: '600', color: '#333' },
-  winner: { color: '#1a6b3c', fontSize: 16, fontWeight: 'bold' },
-
-  modalOverlay: {
-    flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'flex-end',
-  },
-  modalBox: {
-    backgroundColor: '#fff', borderTopLeftRadius: 20, borderTopRightRadius: 20,
-    maxHeight: '70%', paddingTop: 16,
-  },
-  modalTitle: {
-    fontSize: 16, fontWeight: 'bold', textAlign: 'center',
-    paddingBottom: 12, borderBottomWidth: 1, borderBottomColor: '#eee',
-  },
-  modalRow: { paddingVertical: 16, paddingHorizontal: 20 },
-  modalTeamName: { fontSize: 16, color: '#1a1a1a' },
-  modalCancel: {
-    padding: 16, alignItems: 'center',
-    borderTopWidth: 1, borderTopColor: '#eee',
-  },
-  modalCancelText: { fontSize: 16, color: 'red', fontWeight: '600' },
+  slot: { flex: 1, alignItems: 'center', padding: spacing.lg, borderRadius: radius.lg, borderWidth: 1.5, minHeight: 160 },
+  plus: { width: 56, height: 56, borderRadius: 28, borderWidth: 1.5, borderStyle: 'dashed', alignItems: 'center', justifyContent: 'center' },
 });

@@ -2,14 +2,19 @@
 __pycache__/
 *.pyc
 bs4_venv/
+backend/.venv/
+backend/data/
 *.db
+*.db-wal
+*.db-shm
 
 # Frontend
 frontend/node_modules/
 frontend/.expo/
 frontend/android/
 frontend/ios/
+frontend/.env
 
 # Misc
 .DS_Store
-*.html
+/calendar_*.html

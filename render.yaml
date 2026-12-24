@@ -1,0 +1,17 @@
+# Render blueprint: https://render.com/docs/blueprint-spec
+# A persistent disk requires a paid instance (Starter); the free tier has no disk
+# and sleeps when idle, which would stop live score updates.
+services:
+  - type: web
+    name: oac-soccer-api
+    runtime: docker
+    rootDir: backend
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: OAC_DB_PATH
+        value: /data/oac.db
+    disk:
+      name: oac-data
+      mountPath: /data
+      sizeGB: 1

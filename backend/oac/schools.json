@@ -1,0 +1,1047 @@
+[
+ {
+  "id": "allegheny",
+  "name": "Allegheny",
+  "full_name": "Allegheny College",
+  "abbreviation": "ALL",
+  "site": "https://alleghenygators.com",
+  "state": "PA",
+  "aliases": [],
+  "platforms": {
+   "msoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   },
+   "wsoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   }
+  },
+  "live_key": "allegheny"
+ },
+ {
+  "id": "anderson",
+  "name": "Anderson",
+  "full_name": "Anderson University (IN)",
+  "abbreviation": "AND",
+  "site": "https://athletics.anderson.edu",
+  "state": "IN",
+  "aliases": [],
+  "platforms": {
+   "msoc": {
+    "platform": "presto",
+    "presto_slug": "andersonind"
+   },
+   "wsoc": {
+    "platform": "presto",
+    "presto_slug": "andersonind"
+   }
+  },
+  "live_key": null
+ },
+ {
+  "id": "baldwin-wallace",
+  "name": "Baldwin Wallace",
+  "full_name": "Baldwin Wallace University",
+  "abbreviation": "BW",
+  "site": "https://www.bwyellowjackets.com",
+  "state": "OH",
+  "aliases": [],
+  "platforms": {
+   "msoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   },
+   "wsoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   }
+  },
+  "live_key": "baldwinwallace"
+ },
+ {
+  "id": "berea",
+  "name": "Berea",
+  "full_name": "Berea College (KY)",
+  "abbreviation": "BER",
+  "site": "https://bereaathletics.com",
+  "state": "KY",
+  "aliases": [],
+  "platforms": {
+   "msoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   },
+   "wsoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   }
+  },
+  "live_key": null
+ },
+ {
+  "id": "bethany",
+  "name": "Bethany",
+  "full_name": "Bethany College",
+  "abbreviation": "BET",
+  "site": "https://bethanybison.com",
+  "state": "WV",
+  "aliases": [],
+  "platforms": {
+   "msoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   },
+   "wsoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   }
+  },
+  "live_key": null
+ },
+ {
+  "id": "bluffton",
+  "name": "Bluffton",
+  "full_name": "Bluffton University",
+  "abbreviation": "BLU",
+  "site": "https://blufftonbeavers.com",
+  "state": "OH",
+  "aliases": [],
+  "platforms": {
+   "msoc": {
+    "platform": "presto",
+    "presto_slug": "bluffton"
+   },
+   "wsoc": {
+    "platform": "presto",
+    "presto_slug": "bluffton"
+   }
+  },
+  "live_key": null
+ },
+ {
+  "id": "brandeis",
+  "name": "Brandeis",
+  "full_name": "Brandeis University",
+  "abbreviation": "BRA",
+  "site": "https://www.brandeisjudges.com",
+  "state": "MA",
+  "aliases": [],
+  "platforms": {
+   "msoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   },
+   "wsoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   }
+  },
+  "live_key": "brandeisu"
+ },
+ {
+  "id": "capital",
+  "name": "Capital",
+  "full_name": "Capital University",
+  "abbreviation": "CAP",
+  "site": "https://athletics.capital.edu",
+  "state": "OH",
+  "aliases": [],
+  "platforms": {
+   "msoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   },
+   "wsoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   }
+  },
+  "live_key": "capitalu"
+ },
+ {
+  "id": "carnegie-mellon",
+  "name": "Carnegie Mellon",
+  "full_name": "Carnegie Mellon University",
+  "abbreviation": "CMU",
+  "site": "https://athletics.cmu.edu",
+  "state": "PA",
+  "aliases": [
+   "Carnegie Mellon University",
+   "CMU"
+  ],
+  "platforms": {
+   "msoc": {
+    "platform": "presto",
+    "presto_slug": "carnegiemellon"
+   },
+   "wsoc": {
+    "platform": "presto",
+    "presto_slug": "carnegiemellon"
+   }
+  },
+  "live_key": null
+ },
+ {
+  "id": "case-western-reserve",
+  "name": "Case Western",
+  "full_name": "Case Western Reserve University",
+  "abbreviation": "CWRU",
+  "site": "https://athletics.case.edu",
+  "state": "OH",
+  "aliases": [
+   "Case Western Reserve",
+   "Case Western Reserve University",
+   "Case Western",
+   "CWRU",
+   "Case"
+  ],
+  "platforms": {
+   "msoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   },
+   "wsoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   }
+  },
+  "live_key": "case"
+ },
+ {
+  "id": "chatham",
+  "name": "Chatham",
+  "full_name": "Chatham University",
+  "abbreviation": "CHA",
+  "site": "https://gochathamcougars.com",
+  "state": "PA",
+  "aliases": [],
+  "platforms": {
+   "msoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   },
+   "wsoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   }
+  },
+  "live_key": "chatham"
+ },
+ {
+  "id": "depauw",
+  "name": "DePauw",
+  "full_name": "DePauw University",
+  "abbreviation": "DEP",
+  "site": "https://depauwtigers.com",
+  "state": "IN",
+  "aliases": [],
+  "platforms": {
+   "msoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   },
+   "wsoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   }
+  },
+  "live_key": "depauw"
+ },
+ {
+  "id": "defiance",
+  "name": "Defiance",
+  "full_name": "Defiance College",
+  "abbreviation": "DEF",
+  "site": "https://www.defianceathletics.com",
+  "state": "OH",
+  "aliases": [],
+  "platforms": {
+   "msoc": {
+    "platform": "presto",
+    "presto_slug": "defiance"
+   },
+   "wsoc": {
+    "platform": "presto",
+    "presto_slug": "defiance"
+   }
+  },
+  "live_key": null
+ },
+ {
+  "id": "denison",
+  "name": "Denison",
+  "full_name": "Denison University",
+  "abbreviation": "DEN",
+  "site": "https://denisonbigred.com",
+  "state": "OH",
+  "aliases": [],
+  "platforms": {
+   "msoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   },
+   "wsoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   }
+  },
+  "live_key": "denison"
+ },
+ {
+  "id": "earlham",
+  "name": "Earlham",
+  "full_name": "Earlham College",
+  "abbreviation": "EAR",
+  "site": "https://www.goearlham.com",
+  "state": "IN",
+  "aliases": [],
+  "platforms": {
+   "msoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   },
+   "wsoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   }
+  },
+  "live_key": "earlham"
+ },
+ {
+  "id": "emory",
+  "name": "Emory",
+  "full_name": "Emory University",
+  "abbreviation": "EMO",
+  "site": "https://emoryathletics.com",
+  "state": "GA",
+  "aliases": [],
+  "platforms": {
+   "msoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   },
+   "wsoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   }
+  },
+  "live_key": "emoryu"
+ },
+ {
+  "id": "franciscan",
+  "name": "Franciscan",
+  "full_name": "Franciscan University",
+  "abbreviation": "FUS",
+  "site": "https://franciscanathletics.com",
+  "state": "OH",
+  "aliases": [
+   "Franciscan University of Steubenville",
+   "Franciscan (Ohio)"
+  ],
+  "platforms": {
+   "msoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   },
+   "wsoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   }
+  },
+  "live_key": "franciscanu"
+ },
+ {
+  "id": "franklin",
+  "name": "Franklin",
+  "full_name": "Franklin College",
+  "abbreviation": "FRK",
+  "site": "https://www.franklingrizzlies.com",
+  "state": "IN",
+  "aliases": [
+   "Franklin (Ind.)"
+  ],
+  "platforms": {
+   "msoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   },
+   "wsoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   }
+  },
+  "live_key": null
+ },
+ {
+  "id": "geneva",
+  "name": "Geneva",
+  "full_name": "Geneva College",
+  "abbreviation": "GEN",
+  "site": "https://athletics.geneva.edu",
+  "state": "PA",
+  "aliases": [],
+  "platforms": {
+   "msoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   },
+   "wsoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   }
+  },
+  "live_key": "geneva"
+ },
+ {
+  "id": "grove-city",
+  "name": "Grove City",
+  "full_name": "Grove City College",
+  "abbreviation": "GCC",
+  "site": "https://athletics.gcc.edu",
+  "state": "PA",
+  "aliases": [],
+  "platforms": {
+   "msoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   },
+   "wsoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   }
+  },
+  "live_key": "gcc"
+ },
+ {
+  "id": "hanover",
+  "name": "Hanover",
+  "full_name": "Hanover College",
+  "abbreviation": "HAN",
+  "site": "https://athletics.hanover.edu",
+  "state": "IN",
+  "aliases": [],
+  "platforms": {
+   "msoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   },
+   "wsoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   }
+  },
+  "live_key": "hanover"
+ },
+ {
+  "id": "heidelberg",
+  "name": "Heidelberg",
+  "full_name": "Heidelberg University",
+  "abbreviation": "HEI",
+  "site": "https://www.bergathletics.com",
+  "state": "OH",
+  "aliases": [],
+  "platforms": {
+   "msoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   },
+   "wsoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   }
+  },
+  "live_key": "heidelbergu"
+ },
+ {
+  "id": "hiram",
+  "name": "Hiram",
+  "full_name": "Hiram College",
+  "abbreviation": "HIR",
+  "site": "https://hiramterriers.com",
+  "state": "OH",
+  "aliases": [],
+  "platforms": {
+   "msoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   },
+   "wsoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   }
+  },
+  "live_key": "hiram"
+ },
+ {
+  "id": "john-carroll",
+  "name": "John Carroll",
+  "full_name": "John Carroll University",
+  "abbreviation": "JCU",
+  "site": "https://jcusports.com",
+  "state": "OH",
+  "aliases": [],
+  "platforms": {
+   "msoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   },
+   "wsoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   }
+  },
+  "live_key": "jcu"
+ },
+ {
+  "id": "kenyon",
+  "name": "Kenyon",
+  "full_name": "Kenyon College",
+  "abbreviation": "KEN",
+  "site": "https://athletics.kenyon.edu",
+  "state": "OH",
+  "aliases": [],
+  "platforms": {
+   "msoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   },
+   "wsoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   }
+  },
+  "live_key": "kenyon"
+ },
+ {
+  "id": "manchester",
+  "name": "Manchester",
+  "full_name": "Manchester University",
+  "abbreviation": "MAN",
+  "site": "https://muspartans.com",
+  "state": "IN",
+  "aliases": [],
+  "platforms": {
+   "msoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   },
+   "wsoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   }
+  },
+  "live_key": "manchesteru"
+ },
+ {
+  "id": "marietta",
+  "name": "Marietta",
+  "full_name": "Marietta College",
+  "abbreviation": "MAR",
+  "site": "https://pioneers.marietta.edu",
+  "state": "OH",
+  "aliases": [],
+  "platforms": {
+   "msoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   },
+   "wsoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   }
+  },
+  "live_key": "marietta"
+ },
+ {
+  "id": "mount-st-joseph",
+  "name": "Mount St. Joseph",
+  "full_name": "Mount St. Joseph University",
+  "abbreviation": "MSJ",
+  "site": "https://msjlions.com",
+  "state": "OH",
+  "aliases": [
+   "Mount St. Joseph University",
+   "Mt. St. Joseph"
+  ],
+  "platforms": {
+   "msoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   },
+   "wsoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   }
+  },
+  "live_key": "mountstjoseph"
+ },
+ {
+  "id": "mount-union",
+  "name": "Mount Union",
+  "full_name": "University of Mount Union",
+  "abbreviation": "MOU",
+  "site": "https://athletics.mountunion.edu",
+  "state": "OH",
+  "aliases": [],
+  "platforms": {
+   "msoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   },
+   "wsoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   }
+  },
+  "live_key": "mountunion"
+ },
+ {
+  "id": "muskingum",
+  "name": "Muskingum",
+  "full_name": "Muskingum University",
+  "abbreviation": "MUS",
+  "site": "https://fightingmuskies.com",
+  "state": "OH",
+  "aliases": [],
+  "platforms": {
+   "msoc": {
+    "platform": "presto",
+    "presto_slug": "muskingum"
+   },
+   "wsoc": {
+    "platform": "presto",
+    "presto_slug": "muskingum"
+   }
+  },
+  "live_key": null
+ },
+ {
+  "id": "new-york",
+  "name": "NYU",
+  "full_name": "New York University",
+  "abbreviation": "NYU",
+  "site": "https://www.gonyuathletics.com",
+  "state": "NY",
+  "aliases": [
+   "New York University",
+   "New York",
+   "NYU"
+  ],
+  "platforms": {
+   "msoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   },
+   "wsoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   }
+  },
+  "live_key": null
+ },
+ {
+  "id": "oberlin",
+  "name": "Oberlin",
+  "full_name": "Oberlin College",
+  "abbreviation": "OBE",
+  "site": "https://www.goyeo.com",
+  "state": "OH",
+  "aliases": [],
+  "platforms": {
+   "msoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   },
+   "wsoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   }
+  },
+  "live_key": "oberlin"
+ },
+ {
+  "id": "ohio-northern",
+  "name": "Ohio Northern",
+  "full_name": "Ohio Northern University",
+  "abbreviation": "ONU",
+  "site": "https://www.onusports.com",
+  "state": "OH",
+  "aliases": [],
+  "platforms": {
+   "msoc": {
+    "platform": "presto",
+    "presto_slug": "ohionorthern"
+   },
+   "wsoc": {
+    "platform": "presto",
+    "presto_slug": "ohionorthern"
+   }
+  },
+  "live_key": null
+ },
+ {
+  "id": "ohio-wesleyan",
+  "name": "Ohio Wesleyan",
+  "full_name": "Ohio Wesleyan University",
+  "abbreviation": "OWU",
+  "site": "https://www.battlingbishops.com",
+  "state": "OH",
+  "aliases": [],
+  "platforms": {
+   "msoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   },
+   "wsoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   }
+  },
+  "live_key": null
+ },
+ {
+  "id": "otterbein",
+  "name": "Otterbein",
+  "full_name": "Otterbein University",
+  "abbreviation": "OTT",
+  "site": "https://www.otterbeincardinals.com",
+  "state": "OH",
+  "aliases": [],
+  "platforms": {
+   "msoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   },
+   "wsoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   }
+  },
+  "live_key": "otterbein"
+ },
+ {
+  "id": "rochester",
+  "name": "Rochester",
+  "full_name": "University of Rochester",
+  "abbreviation": "ROC",
+  "site": "https://www.uofrathletics.com",
+  "state": "NY",
+  "aliases": [],
+  "platforms": {
+   "msoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   },
+   "wsoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   }
+  },
+  "live_key": "rochester"
+ },
+ {
+  "id": "rose-hulman",
+  "name": "Rose-Hulman",
+  "full_name": "Rose-Hulman Institute of Technology",
+  "abbreviation": "RHIT",
+  "site": "https://athletics.rose-hulman.edu",
+  "state": "IN",
+  "aliases": [
+   "Rose-Hulman Institute of Technology",
+   "Rose-Hulman Institute of Tech."
+  ],
+  "platforms": {
+   "msoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   },
+   "wsoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   }
+  },
+  "live_key": null
+ },
+ {
+  "id": "saint-francis",
+  "name": "Saint Francis",
+  "full_name": "Saint Francis University",
+  "abbreviation": "SFU",
+  "site": "https://www.sfuathletics.com",
+  "state": "PA",
+  "aliases": [
+   "Saint Francis (Pa.)",
+   "St. Francis (PA)",
+   "Saint Francis University"
+  ],
+  "platforms": {
+   "msoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   },
+   "wsoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   }
+  },
+  "live_key": null
+ },
+ {
+  "id": "saint-vincent",
+  "name": "Saint Vincent",
+  "full_name": "Saint Vincent College",
+  "abbreviation": "SVC",
+  "site": "https://athletics.stvincent.edu",
+  "state": "PA",
+  "aliases": [
+   "Saint Vincent College",
+   "St. Vincent"
+  ],
+  "platforms": {
+   "msoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   },
+   "wsoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   }
+  },
+  "live_key": "stvincent"
+ },
+ {
+  "id": "thiel",
+  "name": "Thiel",
+  "full_name": "Thiel College",
+  "abbreviation": "THI",
+  "site": "https://www.thielathletics.com",
+  "state": "PA",
+  "aliases": [],
+  "platforms": {
+   "msoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   },
+   "wsoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   }
+  },
+  "live_key": "thiel"
+ },
+ {
+  "id": "transylvania",
+  "name": "Transylvania",
+  "full_name": "Transylvania University",
+  "abbreviation": "TRAN",
+  "site": "https://www.transysports.com",
+  "state": "KY",
+  "aliases": [],
+  "platforms": {
+   "msoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   },
+   "wsoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   }
+  },
+  "live_key": null
+ },
+ {
+  "id": "chicago",
+  "name": "UChicago",
+  "full_name": "University of Chicago",
+  "abbreviation": "UC",
+  "site": "https://athletics.uchicago.edu",
+  "state": "IL",
+  "aliases": [
+   "Chicago",
+   "University of Chicago",
+   "UChicago"
+  ],
+  "platforms": {
+   "msoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   },
+   "wsoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   }
+  },
+  "live_key": null
+ },
+ {
+  "id": "w-and-j",
+  "name": "W&J",
+  "full_name": "Washington & Jefferson College",
+  "abbreviation": "W&J",
+  "site": "https://gopresidents.com",
+  "state": "PA",
+  "aliases": [
+   "Washington & Jefferson",
+   "Washington and Jefferson",
+   "Washington & Jefferson College"
+  ],
+  "platforms": {
+   "msoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   },
+   "wsoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   }
+  },
+  "live_key": null
+ },
+ {
+  "id": "wabash",
+  "name": "Wabash",
+  "full_name": "Wabash College",
+  "abbreviation": "WAB",
+  "site": "https://sports.wabash.edu",
+  "state": "IN",
+  "aliases": [],
+  "platforms": {
+   "msoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   }
+  },
+  "live_key": null
+ },
+ {
+  "id": "washington-st-louis",
+  "name": "WashU",
+  "full_name": "Washington University in St. Louis",
+  "abbreviation": "WashU",
+  "site": "https://washubears.com",
+  "state": "MO",
+  "aliases": [
+   "Washington University in St. Louis",
+   "Washington University",
+   "Washington (Mo.)",
+   "WashU",
+   "Washington St. Louis"
+  ],
+  "platforms": {
+   "msoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   },
+   "wsoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   }
+  },
+  "live_key": null
+ },
+ {
+  "id": "waynesburg",
+  "name": "Waynesburg",
+  "full_name": "Waynesburg University",
+  "abbreviation": "WAY",
+  "site": "https://www.waynesburgsports.com",
+  "state": "PA",
+  "aliases": [],
+  "platforms": {
+   "msoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   },
+   "wsoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   }
+  },
+  "live_key": "waynesburg"
+ },
+ {
+  "id": "westminster",
+  "name": "Westminster",
+  "full_name": "Westminster College",
+  "abbreviation": "WES",
+  "site": "https://athletics.westminster.edu",
+  "state": "PA",
+  "aliases": [],
+  "platforms": {
+   "msoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   },
+   "wsoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   }
+  },
+  "live_key": null
+ },
+ {
+  "id": "wilmington",
+  "name": "Wilmington",
+  "full_name": "Wilmington College",
+  "abbreviation": "WIL",
+  "site": "https://www.wilmingtonquakers.com",
+  "state": "OH",
+  "aliases": [],
+  "platforms": {
+   "msoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   },
+   "wsoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   }
+  },
+  "live_key": "wilmington"
+ },
+ {
+  "id": "wittenberg",
+  "name": "Wittenberg",
+  "full_name": "Wittenberg University",
+  "abbreviation": "WIT",
+  "site": "https://www.wittenbergtigers.com",
+  "state": "OH",
+  "aliases": [],
+  "platforms": {
+   "msoc": {
+    "platform": "presto",
+    "presto_slug": "wittenberg"
+   },
+   "wsoc": {
+    "platform": "presto",
+    "presto_slug": "wittenberg"
+   }
+  },
+  "live_key": null
+ },
+ {
+  "id": "wooster",
+  "name": "Wooster",
+  "full_name": "The College of Wooster",
+  "abbreviation": "WOO",
+  "site": "https://www.woosterathletics.com",
+  "state": "OH",
+  "aliases": [
+   "The College of Wooster",
+   "College of Wooster",
+   "Wooster"
+  ],
+  "platforms": {
+   "msoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   },
+   "wsoc": {
+    "platform": "sidearm",
+    "presto_slug": null
+   }
+  },
+  "live_key": "wooster"
+ }
+]
